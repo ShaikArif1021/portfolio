@@ -6,6 +6,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import confetti from "canvas-confetti";
 import {
   Mail,
+  Phone,
   Copy,
   Check,
   Send,
@@ -63,7 +64,7 @@ export default function ContactSection({ onOpenAura }) {
   const sectionRef = useRef(null);
   const bigTextRef = useRef(null);
   const spotlightRef = useRef(null);
-  const [copied, setCopied] = useState(false);
+  const [copiedField, setCopiedField] = useState(null);
   const [footerThemeId, setFooterThemeId] = useState("obsidian");
   const activeFooterTheme =
     FOOTER_DARK_THEMES.find((t) => t.id === footerThemeId) || FOOTER_DARK_THEMES[0];
@@ -128,10 +129,12 @@ export default function ContactSection({ onOpenAura }) {
     spotlightRef.current.style.background = "transparent";
   };
 
-  const handleCopyEmail = () => {
-    navigator.clipboard.writeText("arif.dev.contact@gmail.com");
-    setCopied(true);
-    setTimeout(() => setCopied(false), 2500);
+  const handleCopy = (value, field) => {
+    navigator.clipboard.writeText(value);
+    setCopiedField(field);
+    setTimeout(() => {
+      setCopiedField((prev) => (prev === field ? null : prev));
+    }, 2500);
   };
 
   const handleSubmit = (e) => {
@@ -210,17 +213,57 @@ export default function ContactSection({ onOpenAura }) {
                     <p className="text-[10px] font-mono text-zinc-500 uppercase tracking-wider">
                       DIRECT EMAIL
                     </p>
-                    <p className="font-mono text-sm sm:text-base text-white truncate font-medium">
-                      arif.dev.contact@gmail.com
-                    </p>
+                    <a
+                      href="mailto:shaikarif21178@gmail.com"
+                      className="font-mono text-sm sm:text-base text-white hover:text-[#a3e635] transition-colors truncate font-medium block"
+                    >
+                      shaikarif21178@gmail.com
+                    </a>
                   </div>
                 </div>
 
                 <button
-                  onClick={handleCopyEmail}
+                  onClick={() => handleCopy("shaikarif21178@gmail.com", "email")}
                   className="px-4 py-2 rounded-xl bg-white/10 hover:bg-[#a3e635] text-white hover:text-black font-mono text-xs font-semibold flex items-center gap-1.5 transition-all cursor-pointer shrink-0"
                 >
-                  {copied ? (
+                  {copiedField === "email" ? (
+                    <>
+                      <Check className="w-3.5 h-3.5" />
+                      <span>COPIED!</span>
+                    </>
+                  ) : (
+                    <>
+                      <Copy className="w-3.5 h-3.5" />
+                      <span>COPY</span>
+                    </>
+                  )}
+                </button>
+              </div>
+
+              {/* 1-Click Mobile Copy Card */}
+              <div className="p-5 rounded-2xl glass-card flex items-center justify-between gap-4 border border-white/10 group hover:border-[#a3e635]/40 transition-all">
+                <div className="flex items-center gap-3 overflow-hidden">
+                  <div className="p-3 rounded-xl bg-white/[0.04] text-[#a3e635] shrink-0">
+                    <Phone className="w-5 h-5" />
+                  </div>
+                  <div className="truncate">
+                    <p className="text-[10px] font-mono text-zinc-500 uppercase tracking-wider">
+                      MOBILE NUMBER
+                    </p>
+                    <a
+                      href="tel:8688562916"
+                      className="font-mono text-sm sm:text-base text-white hover:text-[#a3e635] transition-colors truncate font-medium block"
+                    >
+                      8688562916
+                    </a>
+                  </div>
+                </div>
+
+                <button
+                  onClick={() => handleCopy("8688562916", "phone")}
+                  className="px-4 py-2 rounded-xl bg-white/10 hover:bg-[#a3e635] text-white hover:text-black font-mono text-xs font-semibold flex items-center gap-1.5 transition-all cursor-pointer shrink-0"
+                >
+                  {copiedField === "phone" ? (
                     <>
                       <Check className="w-3.5 h-3.5" />
                       <span>COPIED!</span>
